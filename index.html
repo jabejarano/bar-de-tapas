@@ -20,10 +20,17 @@
   <p>Cada tortilla da <span id="valor-tortilla">1</span> €</p>
 
   <!-- La mejora: empieza apagada (disabled) porque aún no hay dinero -->
-  <button id="mejor-cocina" disabled>
+  <button id="mejor-cocina" class="mejora" disabled>
     <strong>Mejor cocina</strong>
     <span>Cada tortilla da 1 € más</span>
     <span>Precio: <span id="precio-cocina">10</span> €</span>
+  </button>
+
+  <button id="camarero" class="mejora" disabled>
+    <strong>Contratar camarero</strong>
+    <span>Sirve 1 tortilla por segundo</span>
+    <span>Precio: <span id="precio-camarero">25</span> €</span>
+    <span>Tienes: <span id="camareros">0</span></span>
   </button>
 
   <script src="juego.js"></script>

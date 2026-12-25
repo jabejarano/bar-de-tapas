@@ -46,12 +46,12 @@ body {
   transform: scale(0.94);
 }
 
-/* El botón de la mejora */
-#mejor-cocina {
+/* Los botones de las mejoras */
+.mejora {
   display: grid;
   gap: 4px;
   width: 260px;
-  margin: 24px auto 0;
+  margin: 16px auto 0;
   padding: 14px;
   border: none;
   border-radius: 12px;
@@ -62,12 +62,12 @@ body {
   touch-action: manipulation;
 }
 
-#mejor-cocina:active {
+.mejora:active {
   transform: scale(0.97);
 }
 
 /* Apagado: todavía no hay dinero suficiente */
-#mejor-cocina:disabled {
+.mejora:disabled {
   background: #ddd0bb;
   color: #6b5442;
   cursor: not-allowed;
