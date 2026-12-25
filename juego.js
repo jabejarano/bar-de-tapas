@@ -42,6 +42,7 @@ function servirTapa() {
   actualizarPantalla();
   animarGanancia();
   animarPlato();
+  tocar("servir");
 }
 
 function comprarCocina() {
@@ -51,6 +52,7 @@ function comprarCocina() {
     extraCocina = extraCocina + 1;
     precioCocina = Math.ceil(precioCocina * 1.5); // sube un 50 %, redondeando hacia arriba
     actualizarPantalla();
+    tocar("comprar");
   }
 }
 
@@ -60,6 +62,7 @@ function contratarCamarero() {
     camareros = camareros + 1;
     precioCamarero = Math.ceil(precioCamarero * 1.5);
     actualizarPantalla();
+    tocar("comprar");
   }
 }
 
@@ -73,6 +76,9 @@ function desbloquearTapa() {
     // ¿Era la última de la carta? Entonces has ganado.
     if (tapaActual === tapas.length - 1) {
       mostrarVictoria();
+      tocar("victoria");
+    } else {
+      tocar("tapaNueva");
     }
   }
 }

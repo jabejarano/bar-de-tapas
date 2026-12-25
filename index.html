@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <button id="sonido" aria-label="Silenciar">🔊</button>
+
   <h1>Bar de Tapas</h1>
 
   <!-- El contador: juego.js cambia el número que hay dentro del span -->
@@ -55,8 +57,9 @@
     <button id="otra-vez" class="mejora">Empezar de nuevo</button>
   </dialog>
 
-  <!-- Primero la carta y después el juego, que la necesita -->
+  <!-- Primero la carta y los sonidos, y después el juego, que los necesita -->
   <script src="tapas.js"></script>
+  <script src="sonidos.js"></script>
   <script src="juego.js"></script>
 </body>
 </html>
