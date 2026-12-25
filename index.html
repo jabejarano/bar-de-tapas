@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bar de Tapas</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>Bar de Tapas</h1>
+
+  <!-- El contador: juego.js cambia el número que hay dentro del span -->
+  <p class="dinero"><span id="dinero">0</span> €</p>
+
+  <!-- La tortilla es un botón: lo que se pulsa para jugar -->
+  <button id="tortilla" aria-label="Servir una tortilla">
+    <span class="porcion"></span>
+  </button>
+
+  <p>Pulsa la tortilla para servirla</p>
+
+  <script src="juego.js"></script>
+</body>
+</html>

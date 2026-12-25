@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  background: #fff6e3;
+  color: #4a2c17;
+}
+
+.dinero {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 16px 0 32px;
+}
+
+/* El plato: un círculo blanco */
+#tortilla {
+  width: 260px;
+  height: 260px;
+  padding: 25px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 8px 20px rgba(74, 44, 23, 0.25);
+  cursor: pointer;
+  touch-action: manipulation; /* en el móvil, evita el zoom al pulsar rápido */
+}
+
+/* La tortilla: un círculo amarillo con manchas tostadas */
+.porcion {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 35%, #c97f1e 0 9%, transparent 16%),
+    radial-gradient(circle at 65% 28%, #d08a26 0 7%, transparent 14%),
+    radial-gradient(circle at 58% 66%, #c97f1e 0 12%, transparent 20%),
+    radial-gradient(circle at 28% 70%, #d08a26 0 6%, transparent 12%),
+    #f2b632;
+  box-shadow: inset 0 0 0 8px #dd9a28;
+}
+
+/* Mientras se pulsa, se encoge un poco */
+#tortilla:active {
+  transform: scale(0.94);
+}
