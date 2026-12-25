@@ -17,7 +17,14 @@
     <span class="porcion"></span>
   </button>
 
-  <p>Pulsa la tortilla para servirla</p>
+  <p>Cada tortilla da <span id="valor-tortilla">1</span> €</p>
+
+  <!-- La mejora: empieza apagada (disabled) porque aún no hay dinero -->
+  <button id="mejor-cocina" disabled>
+    <strong>Mejor cocina</strong>
+    <span>Cada tortilla da 1 € más</span>
+    <span>Precio: <span id="precio-cocina">10</span> €</span>
+  </button>
 
   <script src="juego.js"></script>
 </body>

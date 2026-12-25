@@ -45,3 +45,31 @@ body {
 #tortilla:active {
   transform: scale(0.94);
 }
+
+/* El botón de la mejora */
+#mejor-cocina {
+  display: grid;
+  gap: 4px;
+  width: 260px;
+  margin: 24px auto 0;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #a63d2f;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#mejor-cocina:active {
+  transform: scale(0.97);
+}
+
+/* Apagado: todavía no hay dinero suficiente */
+#mejor-cocina:disabled {
+  background: #ddd0bb;
+  color: #6b5442;
+  cursor: not-allowed;
+  transform: none;
+}
