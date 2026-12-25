@@ -5,6 +5,8 @@ let extraCocina = 0;    // cuánto dinero de más da cada tapa gracias a la coci
 let precioCocina = 10;  // cuánto cuesta la próxima mejora
 let camareros = 0;      // cuántos camareros trabajan en el bar
 let precioCamarero = 25; // cuánto cuesta contratar al próximo
+let tapasServidas = 0;  // cuántas tapas se han servido en total
+let segundos = 0;       // cuánto tiempo llevamos jugando
 
 // 2. LAS PIEZAS: buscamos en la página lo que vamos a usar.
 const textoDinero = document.getElementById("dinero");
@@ -22,6 +24,11 @@ const botonTapa = document.getElementById("tapa-nueva");
 const botonCocina = document.getElementById("mejor-cocina");
 const botonCamarero = document.getElementById("camarero");
 const botonReiniciar = document.getElementById("reiniciar");
+const ventanaVictoria = document.getElementById("victoria");
+const textoTiempo = document.getElementById("victoria-tiempo");
+const textoServidas = document.getElementById("victoria-tapas");
+const botonSeguir = document.getElementById("seguir");
+const botonOtraVez = document.getElementById("otra-vez");
 
 // 3. LAS REGLAS: qué pasa cuando el jugador hace algo.
 function valorTapa() {
@@ -30,6 +37,7 @@ function valorTapa() {
 
 function servirTapa() {
   dinero = dinero + valorTapa();
+  tapasServidas = tapasServidas + 1;
   actualizarPantalla();
 }
 
@@ -59,13 +67,22 @@ function desbloquearTapa() {
     dinero = dinero - siguiente.precio;
     tapaActual = tapaActual + 1;
     actualizarPantalla();
+    // ¿Era la última de la carta? Entonces has ganado.
+    if (tapaActual === tapas.length - 1) {
+      mostrarVictoria();
+    }
   }
 }
 
 // Cada camarero sirve una tapa. Esta regla no la activa el jugador, sino el reloj.
 function trabajarCamareros() {
   dinero = dinero + camareros * valorTapa();
+  tapasServidas = tapasServidas + camareros;
   actualizarPantalla();
+}
+
+function contarTiempo() {
+  segundos = segundos + 1;
 }
 
 // 4. LA PANTALLA: escribe en la página lo que hay en la memoria.
@@ -94,9 +111,17 @@ function actualizarPantalla() {
   }
 }
 
+function mostrarVictoria() {
+  const minutos = Math.floor(segundos / 60); // los minutos enteros
+  const resto = segundos % 60;               // los segundos que sobran
+  textoTiempo.textContent = minutos + " min " + resto + " s";
+  textoServidas.textContent = tapasServidas;
+  ventanaVictoria.showModal();
+}
+
 // 5. LA PARTIDA GUARDADA: localStorage es la libreta que el navegador reserva a esta página.
 function guardarPartida() {
-  const partida = { dinero, tapaActual, extraCocina, precioCocina, camareros, precioCamarero };
+  const partida = { dinero, tapaActual, extraCocina, precioCocina, camareros, precioCamarero, tapasServidas, segundos };
   // La libreta solo admite texto: JSON.stringify convierte la ficha en texto.
   localStorage.setItem("bar-de-tapas", JSON.stringify(partida));
 }
@@ -112,6 +137,9 @@ function cargarPartida() {
     precioCocina = partida.precioCocina;
     camareros = partida.camareros;
     precioCamarero = partida.precioCamarero;
+    // Las partidas antiguas no tienen estos dos datos: "?? 0" significa "y si falta, pon 0".
+    tapasServidas = partida.tapasServidas ?? 0;
+    segundos = partida.segundos ?? 0;
   }
 }
 
@@ -124,6 +152,9 @@ function empezarDeNuevo() {
     precioCocina = 10;
     camareros = 0;
     precioCamarero = 25;
+    tapasServidas = 0;
+    segundos = 0;
+    ventanaVictoria.close();
     guardarPartida();
     actualizarPantalla();
   }
@@ -135,10 +166,13 @@ botonTapa.addEventListener("click", desbloquearTapa);
 botonCocina.addEventListener("click", comprarCocina);
 botonCamarero.addEventListener("click", contratarCamarero);
 botonReiniciar.addEventListener("click", empezarDeNuevo);
+botonOtraVez.addEventListener("click", empezarDeNuevo);
+botonSeguir.addEventListener("click", () => ventanaVictoria.close());
 window.addEventListener("pagehide", guardarPartida); // al cerrar o recargar la página
 
 // 7. EL RELOJ: los camareros trabajan cada 1000 milisegundos (1 segundo).
 setInterval(trabajarCamareros, 1000);
+setInterval(contarTiempo, 1000);
 setInterval(guardarPartida, 1000); // y la partida se guarda sola con el mismo ritmo
 
 // Al abrir el juego: recuperamos la partida y dibujamos la pantalla.

@@ -131,3 +131,27 @@ body {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* La ventana de victoria */
+#victoria {
+  box-sizing: border-box;
+  width: min(380px, calc(100% - 32px));
+  padding: 24px;
+  border: 6px solid #f2b632;
+  border-radius: 20px;
+  background: #fff6e3;
+  color: #4a2c17;
+}
+
+#victoria h2 {
+  margin-top: 0;
+}
+
+#victoria .mejora {
+  width: 100%;
+}
+
+/* Lo que queda detrás de la ventana se oscurece */
+#victoria::backdrop {
+  background: rgba(74, 44, 23, 0.6);
+}

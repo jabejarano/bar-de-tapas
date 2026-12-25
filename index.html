@@ -43,6 +43,16 @@
 
   <button id="reiniciar">Empezar de nuevo</button>
 
+  <!-- La ventana de victoria: escondida hasta que juego.js la abre -->
+  <dialog id="victoria" aria-labelledby="victoria-titulo">
+    <h2 id="victoria-titulo">¡Tienes el mejor bar de España!</h2>
+    <p>Has completado la carta.</p>
+    <p>Tiempo jugado: <strong id="victoria-tiempo"></strong></p>
+    <p>Tapas servidas: <strong id="victoria-tapas"></strong></p>
+    <button id="seguir" class="mejora">Seguir jugando</button>
+    <button id="otra-vez" class="mejora">Empezar de nuevo</button>
+  </dialog>
+
   <!-- Primero la carta y después el juego, que la necesita -->
   <script src="tapas.js"></script>
   <script src="juego.js"></script>
