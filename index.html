@@ -12,27 +12,37 @@
   <!-- El contador: juego.js cambia el número que hay dentro del span -->
   <p class="dinero"><span id="dinero">0</span> €</p>
 
-  <!-- La tortilla es un botón: lo que se pulsa para jugar -->
-  <button id="tortilla" aria-label="Servir una tortilla">
-    <span class="porcion"></span>
+  <!-- El plato es un botón: lo que se pulsa para jugar. juego.js cambia el dibujo -->
+  <button id="plato" aria-label="Servir: Tortilla">
+    <span id="dibujo-tapa" class="porcion tortilla"></span>
   </button>
 
-  <p>Cada tortilla da <span id="valor-tortilla">1</span> €</p>
+  <p><strong id="nombre-tapa">Tortilla</strong>: <span id="valor-tapa">1</span> € por tapa</p>
+  <p>Comunidades: <span id="progreso">0 de 3</span></p>
+
+  <!-- La meta: desbloquear todas las tapas -->
+  <button id="tapa-nueva" class="mejora" disabled>
+    <strong>Nueva tapa</strong>
+    <span id="tapa-nueva-nombre"></span>
+    <span id="tapa-nueva-precio"></span>
+  </button>
 
   <!-- La mejora: empieza apagada (disabled) porque aún no hay dinero -->
   <button id="mejor-cocina" class="mejora" disabled>
     <strong>Mejor cocina</strong>
-    <span>Cada tortilla da 1 € más</span>
+    <span>Cada tapa da 1 € más</span>
     <span>Precio: <span id="precio-cocina">10</span> €</span>
   </button>
 
   <button id="camarero" class="mejora" disabled>
     <strong>Contratar camarero</strong>
-    <span>Sirve 1 tortilla por segundo</span>
+    <span>Sirve 1 tapa por segundo</span>
     <span>Precio: <span id="precio-camarero">25</span> €</span>
     <span>Tienes: <span id="camareros">0</span></span>
   </button>
 
+  <!-- Primero la carta y después el juego, que la necesita -->
+  <script src="tapas.js"></script>
   <script src="juego.js"></script>
 </body>
 </html>

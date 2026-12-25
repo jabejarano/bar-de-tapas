@@ -14,7 +14,7 @@ body {
 }
 
 /* El plato: un círculo blanco */
-#tortilla {
+#plato {
   width: 260px;
   height: 260px;
   padding: 25px;
@@ -26,12 +26,16 @@ body {
   touch-action: manipulation; /* en el móvil, evita el zoom al pulsar rápido */
 }
 
-/* La tortilla: un círculo amarillo con manchas tostadas */
+/* Lo que comparten todas las tapas: un círculo que llena el plato */
 .porcion {
   display: block;
   width: 100%;
   height: 100%;
   border-radius: 50%;
+}
+
+/* La tortilla: amarilla, con manchas tostadas */
+.tortilla {
   background:
     radial-gradient(circle at 30% 35%, #c97f1e 0 9%, transparent 16%),
     radial-gradient(circle at 65% 28%, #d08a26 0 7%, transparent 14%),
@@ -41,8 +45,50 @@ body {
   box-shadow: inset 0 0 0 8px #dd9a28;
 }
 
+/* El salmorejo: crema naranja con huevo duro y taquitos de jamón */
+.salmorejo {
+  background:
+    radial-gradient(circle at 42% 42%, #f6c443 0 6%, transparent 7%),
+    radial-gradient(circle at 42% 42%, #fffaf0 0 12%, transparent 13%),
+    radial-gradient(circle at 60% 58%, #f6c443 0 5%, transparent 6%),
+    radial-gradient(circle at 60% 58%, #fffaf0 0 10%, transparent 11%),
+    radial-gradient(circle at 63% 36%, #9c2f2a 0 4%, transparent 5%),
+    radial-gradient(circle at 36% 64%, #9c2f2a 0 4%, transparent 5%),
+    radial-gradient(circle at 52% 72%, #9c2f2a 0 3%, transparent 4%),
+    #ee7b45;
+  box-shadow: inset 0 0 0 8px #d9622f;
+}
+
+/* El bocadillo: pan arriba, anillas de calamar en medio y pan abajo.
+   Lo primero de la lista se dibuja por encima de lo demás */
+.calamares {
+  background:
+    radial-gradient(ellipse 47% 19% at 50% 36%, #e0a458 0 86%, #b97833 90% 98%, transparent 100%),
+    radial-gradient(circle 21px at 20% 53%, transparent 0 34%, #f0bd55 40% 82%, #c98a2b 88% 96%, transparent 100%),
+    radial-gradient(circle 21px at 40% 57%, transparent 0 34%, #f0bd55 40% 82%, #c98a2b 88% 96%, transparent 100%),
+    radial-gradient(circle 21px at 60% 57%, transparent 0 34%, #f0bd55 40% 82%, #c98a2b 88% 96%, transparent 100%),
+    radial-gradient(circle 21px at 80% 53%, transparent 0 34%, #f0bd55 40% 82%, #c98a2b 88% 96%, transparent 100%),
+    radial-gradient(ellipse 47% 17% at 50% 65%, #f3d9a6 0 70%, #d1934a 76% 98%, transparent 100%),
+    #f7eedd;
+}
+
+/* El pulpo: rodajas con pimentón sobre un plato de madera */
+.pulpo {
+  background:
+    radial-gradient(circle at 36% 32%, #fbeae4 0 7%, #b04a5a 8% 11%, transparent 12%),
+    radial-gradient(circle at 65% 30%, #fbeae4 0 6%, #b04a5a 7% 10%, transparent 11%),
+    radial-gradient(circle at 50% 52%, #fbeae4 0 8%, #b04a5a 9% 12%, transparent 13%),
+    radial-gradient(circle at 26% 58%, #fbeae4 0 6%, #b04a5a 7% 10%, transparent 11%),
+    radial-gradient(circle at 74% 58%, #fbeae4 0 7%, #b04a5a 8% 11%, transparent 12%),
+    radial-gradient(circle at 42% 76%, #fbeae4 0 6%, #b04a5a 7% 10%, transparent 11%),
+    radial-gradient(circle at 64% 77%, #fbeae4 0 5%, #b04a5a 6% 9%, transparent 10%),
+    radial-gradient(circle, #d9542b 0 20%, transparent 62%),
+    #c99a62;
+  box-shadow: inset 0 0 0 8px #a87843;
+}
+
 /* Mientras se pulsa, se encoge un poco */
-#tortilla:active {
+#plato:active {
   transform: scale(0.94);
 }
 
