@@ -21,6 +21,7 @@ const botonPlato = document.getElementById("plato");
 const botonTapa = document.getElementById("tapa-nueva");
 const botonCocina = document.getElementById("mejor-cocina");
 const botonCamarero = document.getElementById("camarero");
+const botonReiniciar = document.getElementById("reiniciar");
 
 // 3. LAS REGLAS: qué pasa cuando el jugador hace algo.
 function valorTapa() {
@@ -93,14 +94,53 @@ function actualizarPantalla() {
   }
 }
 
-// 5. LAS CONEXIONES: qué regla se aplica al pulsar cada botón.
+// 5. LA PARTIDA GUARDADA: localStorage es la libreta que el navegador reserva a esta página.
+function guardarPartida() {
+  const partida = { dinero, tapaActual, extraCocina, precioCocina, camareros, precioCamarero };
+  // La libreta solo admite texto: JSON.stringify convierte la ficha en texto.
+  localStorage.setItem("bar-de-tapas", JSON.stringify(partida));
+}
+
+function cargarPartida() {
+  const texto = localStorage.getItem("bar-de-tapas");
+  // La primera vez que se juega no hay nada apuntado.
+  if (texto) {
+    const partida = JSON.parse(texto); // el camino contrario: de texto a ficha
+    dinero = partida.dinero;
+    tapaActual = partida.tapaActual;
+    extraCocina = partida.extraCocina;
+    precioCocina = partida.precioCocina;
+    camareros = partida.camareros;
+    precioCamarero = partida.precioCamarero;
+  }
+}
+
+function empezarDeNuevo() {
+  if (confirm("¿Seguro que quieres empezar de nuevo? Perderás esta partida.")) {
+    // Los mismos valores que al principio de este archivo.
+    dinero = 0;
+    tapaActual = 0;
+    extraCocina = 0;
+    precioCocina = 10;
+    camareros = 0;
+    precioCamarero = 25;
+    guardarPartida();
+    actualizarPantalla();
+  }
+}
+
+// 6. LAS CONEXIONES: qué regla se aplica al pulsar cada botón.
 botonPlato.addEventListener("click", servirTapa);
 botonTapa.addEventListener("click", desbloquearTapa);
 botonCocina.addEventListener("click", comprarCocina);
 botonCamarero.addEventListener("click", contratarCamarero);
+botonReiniciar.addEventListener("click", empezarDeNuevo);
+window.addEventListener("pagehide", guardarPartida); // al cerrar o recargar la página
 
-// 6. EL RELOJ: los camareros trabajan cada 1000 milisegundos (1 segundo).
+// 7. EL RELOJ: los camareros trabajan cada 1000 milisegundos (1 segundo).
 setInterval(trabajarCamareros, 1000);
+setInterval(guardarPartida, 1000); // y la partida se guarda sola con el mismo ritmo
 
-// Al abrir el juego, dibujamos la pantalla por primera vez.
+// Al abrir el juego: recuperamos la partida y dibujamos la pantalla.
+cargarPartida();
 actualizarPantalla();

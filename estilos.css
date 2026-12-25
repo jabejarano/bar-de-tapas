@@ -119,3 +119,15 @@ body {
   cursor: not-allowed;
   transform: none;
 }
+
+/* Empezar de nuevo: discreto, para no pulsarlo por error */
+#reiniciar {
+  margin-top: 32px;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: #6b5442;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
