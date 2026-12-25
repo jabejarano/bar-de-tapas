@@ -20,6 +20,7 @@ const textoPrecio = document.getElementById("precio-cocina");
 const textoCamareros = document.getElementById("camareros");
 const textoPrecioCamarero = document.getElementById("precio-camarero");
 const botonPlato = document.getElementById("plato");
+const zonaPlato = document.getElementById("zona-plato");
 const botonTapa = document.getElementById("tapa-nueva");
 const botonCocina = document.getElementById("mejor-cocina");
 const botonCamarero = document.getElementById("camarero");
@@ -39,6 +40,8 @@ function servirTapa() {
   dinero = dinero + valorTapa();
   tapasServidas = tapasServidas + 1;
   actualizarPantalla();
+  animarGanancia();
+  animarPlato();
 }
 
 function comprarCocina() {
@@ -117,6 +120,26 @@ function mostrarVictoria() {
   textoTiempo.textContent = minutos + " min " + resto + " s";
   textoServidas.textContent = tapasServidas;
   ventanaVictoria.showModal();
+}
+
+// Un "+5 €" que sale volando del plato y desaparece.
+function animarGanancia() {
+  const texto = document.createElement("span"); // crea una pieza nueva para la página
+  texto.className = "ganancia";
+  texto.textContent = "+" + valorTapa() + " €";
+  // Un sitio al azar, entre el 30 % y el 70 % del ancho, para que no salgan todos encima.
+  texto.style.left = 30 + Math.random() * 40 + "%";
+  zonaPlato.append(texto);
+  // Al terminar de volar se borra, para no llenar la página de textos invisibles.
+  texto.addEventListener("animationend", () => texto.remove());
+}
+
+// El plato rebota: se encoge, se pasa un poco de grande y vuelve a su tamaño.
+function animarPlato() {
+  // Hay personas que se marean con el movimiento y lo desactivan en su ordenador.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    botonPlato.animate({ scale: [0.94, 1.05, 1] }, 180); // 180 milisegundos
+  }
 }
 
 // 5. LA PARTIDA GUARDADA: localStorage es la libreta que el navegador reserva a esta página.

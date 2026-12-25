@@ -155,3 +155,39 @@ body {
 #victoria::backdrop {
   background: rgba(74, 44, 23, 0.6);
 }
+
+/* La zona del plato: el "+€" se coloca respecto a ella */
+#zona-plato {
+  position: relative;
+  width: 260px;
+  margin: 0 auto;
+}
+
+/* El "+€" que sale volando */
+.ganancia {
+  position: absolute;
+  top: 40px;
+  translate: -50% 0;
+  font-size: 32px;
+  font-weight: bold;
+  color: #2e6b34;
+  text-shadow: 0 0 4px white, 0 0 4px white, 0 0 4px white;
+  white-space: nowrap;
+  pointer-events: none; /* los clics lo atraviesan y llegan al plato */
+  user-select: none;
+  animation: volar 0.9s ease-out forwards;
+}
+
+@keyframes volar {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110px); opacity: 0; }
+}
+
+/* Con el movimiento desactivado, el "+€" se desvanece sin moverse */
+@media (prefers-reduced-motion: reduce) {
+  .ganancia { animation-name: desvanecer; }
+}
+
+@keyframes desvanecer {
+  to { opacity: 0; }
+}
