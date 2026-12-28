@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Configuración local
+.claude/
+.vscode/
+.idea/
+
+# Secretos
+.env
+.env.*
