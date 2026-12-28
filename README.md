@@ -2,11 +2,13 @@
 
 Un juego de clics para el navegador: sirve tapas, gana dinero y completa la carta para tener el mejor bar de España.
 
+**[Jugar ahora](https://jabejarano.github.io/bar-de-tapas/)**
+
 Está hecho con HTML, CSS y JavaScript, sin librerías ni archivos de imagen o audio: las tapas se dibujan con CSS y los sonidos los genera el navegador.
 
 ## Cómo jugar
 
-Descarga el proyecto y abre `index.html` en el navegador. No hay que instalar nada.
+Juega en la web o descarga el proyecto y abre `index.html` en el navegador. No hay que instalar nada.
 
 1. Pulsa el plato para servir una tapa y ganar dinero.
 2. Gasta el dinero en mejoras:
